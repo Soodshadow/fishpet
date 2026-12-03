@@ -285,6 +285,19 @@ API Key 只存在本机 `desktop/settings.json`，不上传任何地方。
 
 拖动时按下 1.5 秒内坐标完全不动（`362 → 362`）。
 
+### Android 动作面板（P6）
+
+Android 的 `assets/panel/index.html` 重写成了「动作 + 设置」两个标签页：
+
+- **动作**：按分类列出 105 个动作，点一下直接播（走 `PanelHost.playAction`）
+- **设置**：大小 / 透明度 / 动作频率 / 说话频率 / 贴边半隐 / 开机自启 / 语速 / API Key / 模型 / 人设
+
+跨 Activity 播放靠 `PetService.playById()`（静态弱引用 + `evaluateJavascript` 调 `window.__pet.play`）。
+
+⚠️ **同步脚本的坑**：早先 `sync-shared.cmd` 用了 `robocopy /MIR` 镜像整个 `assets` 目录，
+结果把 Android 特有的 `assets/panel/` 一起删掉了（**不可恢复**，只能重写）。
+现在改成只复制 `pet/`、`webm/` 和三个 json，**不加 `/MIR` / `/PURGE`**，目标里多出来的东西一律不动。
+
 ### Android 同步（P6）：唯一真相在 shared
 
 **踩过的坑**：P0 时把 petclone 的资产「复制」了一份到 `D:\fishpet\shared`，
