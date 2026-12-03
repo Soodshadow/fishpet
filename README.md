@@ -2,6 +2,26 @@
 
 一只住在桌面上的 Q 版蓝发小女仆。**Windows** 与 **Android** 两端共用同一份前端。
 
+## 下载即用
+
+去 [Releases](https://github.com/Soodshadow/fishpet/releases) 下载：
+
+| 平台 | 文件 | 用法 |
+|---|---|---|
+| Windows | `fishpet-win-x64-v0.1.0.zip`（193MB） | 解压，双击 `小鱼桌宠.exe`，免安装 |
+| Android | `fishpet-android-v0.1.0.apk`（58MB） | 直接安装 |
+
+**不需要注册、不需要填 API Key**：动画、交互、动作面板、长按菜单、语音全部可用。
+只有 AI 对话要你自己的 DeepSeek Key（设置 → 对话），不填就用内置台词。
+
+## 素材与署名
+
+- 动画素材来自开源项目 **dsh-pet**：https://github.com/PC2005-cloud/dsh-pet
+- 授权：**CC BY-NC-SA 4.0**（署名 · 非商业性使用 · 相同方式共享）
+- 形象「大肥鱼 / 小鱼」为社区二次创作，**不可商用**
+
+软件内「设置 → 关于」也有这些信息。
+
 ## 目录
 
 ```
