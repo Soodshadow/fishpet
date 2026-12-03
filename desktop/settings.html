@@ -65,6 +65,16 @@ button:active{transform:scale(.985)}
 .inp:focus{border-color:rgba(125,227,176,.5)}
 .hint{font-size:11px;color:#5E7590;margin-top:6px;line-height:1.4}
 .mbt{margin-bottom:10px}
+
+.about{font-size:12px;line-height:1.6}
+.ab-row{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.ab-row span{color:#7E93AE;flex:none}
+.ab-row b{font-weight:500;color:#D6E2F0;text-align:right}
+.ab-row a{color:#7DE3B0;text-decoration:none}
+.ab-note{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);
+  color:#8FA6C2;font-size:11px;line-height:1.65}
+.ab-note b{color:#C7D6E8}
+.ab-note a{color:#7DE3B0;text-decoration:none}
 </style>
 </head>
 <body>
@@ -152,6 +162,24 @@ button:active{transform:scale(.985)}
       <label>音量</label>
       <input type="range" id="volume" min="0" max="1" step="0.05">
       <span class="val" id="volumeV"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>关于</h2>
+    <div class="about">
+      <div class="ab-row"><span>名称</span><b>小鱼桌宠</b></div>
+      <div class="ab-row"><span>版本</span><b id="appVer">0.1.0</b></div>
+      <div class="ab-row"><span>作者</span><b>Soodshadow</b></div>
+      <div class="ab-row"><span>项目</span><b><a href="https://github.com/Soodshadow/fishpet" target="_blank">github.com/Soodshadow/fishpet</a></b></div>
+      <div class="ab-row"><span>对话模型</span><b>DeepSeek（deepseek-chat）</b></div>
+      <div class="ab-row"><span>语音</span><b>Windows 系统 TTS（SAPI）</b></div>
+      <div class="ab-note">
+        动画素材来自开源项目 <b>dsh-pet</b><br>
+        <a href="https://github.com/PC2005-cloud/dsh-pet" target="_blank">github.com/PC2005-cloud/dsh-pet</a><br>
+        授权：<b>CC BY-NC-SA 4.0</b>（署名 · 非商业性使用 · 相同方式共享）<br>
+        形象「大肥鱼 / 小鱼」为社区二创，<b>不可商用</b>。
+      </div>
     </div>
   </div>
 
