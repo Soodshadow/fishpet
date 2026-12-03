@@ -380,6 +380,18 @@ function regIpc() {
     if (actionsWin && !actionsWin.isDestroyed()) actionsWin.close();
   });
 
+  // ---- 聊天框里的 📷 按钮 ----
+  // 聊天窗先藏起来，否则它自己会被拍进截图里
+  ipcMain.on('chat:hideForCapture', () => {
+    if (chatWin && !chatWin.isDestroyed()) chatWin.hide();
+  });
+
+  ipcMain.on('chat:capture', () => {
+    if (chatWin && !chatWin.isDestroyed()) chatWin.hide();
+    // 让窗口真正消失再抓屏，否则可能抓到半透明残影
+    setTimeout(() => { captureAndAsk(); }, 120);
+  });
+
   // ---- 框选 ----
   ipcMain.on('region:cancel', () => { capturing = false; closeRegion(); });
 
@@ -398,6 +410,7 @@ function regIpc() {
     capturing = false;
     closeRegion();
     openChat();
+    if (chatWin && !chatWin.isDestroyed() && !chatWin.isVisible()) chatWin.show();
     if (chatWin && !chatWin.isDestroyed()) {
       chatWin.webContents.send('chat:imageReady');
     }

@@ -72,7 +72,8 @@ function main() {
     process.exit(1);
   }
 
-  if (isRunning()) {
+  // --force：确认进程已退出但 Windows 还没释放文件句柄时用（杀毒软件/延迟释放）
+  if (!process.argv.includes('--force') && isRunning()) {
     console.error('');
     console.error('  「' + EXE_NAME + '」正在运行，先退出它再打包。');
     console.error('  直接覆盖运行中的目录会删坏正在用的那一个。');
