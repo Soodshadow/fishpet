@@ -31,9 +31,12 @@ android/
 :: 1. 先把共用前端同步进 assets
 sync-shared.cmd
 
-:: 2. 构建
-gradlew assembleDebug
+:: 2. 构建（仓库自带 gradle wrapper，不需要另装 Gradle）
+gradlew.bat assembleDebug
 ```
+
+需要 JDK 17+ 和 Android SDK（`ANDROID_HOME` 指向它）。
+`sync-shared.cmd` 里默认写的是 `D:\fishpet\shared`，换机器要改这个路径。
 
 产物：`app/build/outputs/apk/debug/app-debug.apk`
 
