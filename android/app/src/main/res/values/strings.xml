@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">小鱼桌宠</string>
+    <string name="channel_pet">桌宠运行中</string>
+    <string name="channel_pet_desc">保持小鱼在你的桌面上活动</string>
+</resources>

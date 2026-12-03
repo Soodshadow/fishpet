@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  长按轮盘：三个圆形按钮，环绕角色
+        🎭 动作
+   💬 聊天   ⚙ 设置
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/radialRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#00000000">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:id="@+id/btnActions"
+            android:layout_width="86dp"
+            android:layout_height="86dp"
+            android:background="@drawable/radial_btn_bg"
+            android:gravity="center"
+            android:text="🎭\n动作"
+            android:textColor="#E8F0FA"
+            android:textSize="13sp"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="18dp">
+
+            <TextView
+                android:id="@+id/btnChat"
+                android:layout_width="86dp"
+                android:layout_height="86dp"
+                android:background="@drawable/radial_btn_bg"
+                android:gravity="center"
+                android:text="💬\n聊天"
+                android:textColor="#E8F0FA"
+                android:textSize="13sp"
+                android:clickable="true"
+                android:focusable="true"
+                android:layout_marginEnd="18dp" />
+
+            <TextView
+                android:id="@+id/btnSettings"
+                android:layout_width="86dp"
+                android:layout_height="86dp"
+                android:background="@drawable/radial_btn_bg"
+                android:gravity="center"
+                android:text="⚙\n设置"
+                android:textColor="#E8F0FA"
+                android:textSize="13sp"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

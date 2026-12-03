@@ -22,3 +22,10 @@ _t.json
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Android：assets 由 sync-shared.cmd 从 shared/ 同步生成，不重复提交
+android/app/src/main/assets/
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties

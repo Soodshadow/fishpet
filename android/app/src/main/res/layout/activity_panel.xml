@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  悬浮卡片式面板：
+    外层 = 半透明遮罩（点击空白关闭）
+    内层 = 圆角卡片，高 84%，宽 92%，居中偏下
+  WebView 只占卡片区域，不再是整页。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/panelScrim"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#B3000000">
+
+    <LinearLayout
+        android:id="@+id/panelCard"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:background="@drawable/panel_card_bg"
+        android:elevation="18dp"
+        android:clipToOutline="true">
+
+        <WebView
+            android:id="@+id/panelWeb"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#00000000" />
+    </LinearLayout>
+</FrameLayout>
