@@ -1,0 +1,19 @@
+{
+  "petWidth": 160,
+  "alpha": 1,
+  "actMul": 1,
+  "talkMul": 1,
+  "edgeHide": false,
+  "hoverReact": true,
+  "ttsOn": false,
+  "ttsRate": 1,
+  "volume": 1,
+  "apiKey": "",
+  "model": "deepseek-chat",
+  "visionModel": "",
+  "persona": "",
+  "windowContext": true,
+  "autoStart": false,
+  "lastX": null,
+  "lastY": null
+}

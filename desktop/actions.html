@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>想让她做什么？</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#0B1220;color:#E8F0FA;
+  font-family:"Microsoft YaHei UI",system-ui,sans-serif;font-size:13px;overflow:hidden}
+body{display:flex;flex-direction:column;height:100vh}
+
+#hd{display:flex;align-items:center;padding:14px 18px 8px;flex:none;-webkit-app-region:drag}
+#hd h1{font-size:16px;font-weight:600;flex:1}
+#hd .x{flex:none;width:28px;height:28px;border-radius:8px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);
+  color:#C7D6E8;font-size:13px;cursor:pointer;line-height:1;-webkit-app-region:no-drag}
+#hd .x:hover{background:rgba(255,255,255,.12)}
+
+#body{flex:1;overflow-y:auto;padding:4px 16px 14px}
+#body::-webkit-scrollbar{width:8px}
+#body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px}
+
+.grp{margin-bottom:16px}
+.grp h2{font-size:12px;font-weight:600;color:#7E93AE;margin:0 0 9px 2px}
+.grid{display:flex;flex-wrap:wrap;gap:8px}
+
+.act{padding:8px 13px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);
+  color:#D6E2F0;font-size:12px;cursor:pointer;white-space:nowrap;
+  transition:background .12s,border-color .12s,transform .1s}
+.act:hover{background:rgba(125,227,176,.16);border-color:rgba(125,227,176,.5)}
+.act:active{transform:scale(.96)}
+.act.on{background:rgba(125,227,176,.28);border-color:#7DE3B0;color:#fff}
+
+#ft{flex:none;display:flex;gap:8px;padding:10px 16px;border-top:1px solid rgba(255,255,255,.08)}
+button.s{flex:1;padding:9px;border-radius:10px;border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.07);color:#C7D6E8;font-family:inherit;font-size:13px;cursor:pointer}
+button.s:hover{background:rgba(255,255,255,.12)}
+</style>
+</head>
+<body>
+<div id="hd">
+  <h1>想让她做什么？</h1>
+  <button class="x" id="x">✕</button>
+</div>
+<div id="body"></div>
+<div id="ft">
+  <button class="s" id="rnd">随便来一个</button>
+  <button class="s" id="stop">回到待机</button>
+</div>
+<script>
+(function () {
+  var H = window.ActionsHost;
+  var body = document.getElementById('body');
+  var curBtn = null;
+
+  var data;
+  try { data = JSON.parse(H.list()); } catch (e) { data = { categories: [], names: {} }; }
+
+  (data.categories || []).forEach(function (cat) {
+    var g = document.createElement('div');
+    g.className = 'grp';
+    var h = document.createElement('h2');
+    h.textContent = cat.id + '（' + cat.actions.length + '）';
+    g.appendChild(h);
+
+    var grid = document.createElement('div');
+    grid.className = 'grid';
+
+    cat.actions.forEach(function (id) {
+      var b = document.createElement('button');
+      b.className = 'act';
+      b.textContent = (data.names && data.names[id]) || id;
+      b.title = id;
+      b.onclick = function () {
+        if (curBtn) curBtn.classList.remove('on');
+        b.classList.add('on');
+        curBtn = b;
+        H.play(id);
+      };
+      grid.appendChild(b);
+    });
+
+    g.appendChild(grid);
+    body.appendChild(g);
+  });
+
+  document.getElementById('x').onclick = function () { H.close(); };
+  document.getElementById('rnd').onclick = function () { H.random(); };
+  document.getElementById('stop').onclick = function () { H.idle(); };
+})();
+</script>
+</body>
+</html>

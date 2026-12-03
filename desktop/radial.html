@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:transparent;overflow:hidden;
+  font-family:"Microsoft YaHei UI",system-ui,sans-serif;user-select:none}
+
+#wheel{position:absolute;left:50%;top:50%;width:0;height:0}
+
+.it{position:absolute;width:66px;height:66px;margin:-33px 0 0 -33px;
+  border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(14,22,38,.94);border:1.5px solid rgba(255,255,255,.22);
+  color:#E8F0FA;cursor:pointer;backdrop-filter:blur(8px);
+  box-shadow:0 6px 22px rgba(0,0,0,.45);
+  transition:transform .12s,background .12s,border-color .12s;
+  animation:pop .16s cubic-bezier(.34,1.5,.64,1) both}
+.it:hover{background:rgba(125,227,176,.22);border-color:#7DE3B0;transform:scale(1.08)}
+.it:active{transform:scale(.94)}
+.it .ico{font-size:20px;line-height:1}
+.it .lb{font-size:10px;margin-top:2px;color:#B9CBE0}
+
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+
+#hint{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);
+  font-size:11px;color:rgba(255,255,255,.55);white-space:nowrap;pointer-events:none}
+</style></head>
+<body>
+<div id="wheel">
+  <div class="it" id="act"  style="left:0px;top:-78px"><span class="ico">🎭</span><span class="lb">动作</span></div>
+  <div class="it" id="chat" style="left:-70px;top:52px"><span class="ico">💬</span><span class="lb">聊天</span></div>
+  <div class="it" id="set"  style="left:70px;top:52px"><span class="ico">⚙</span><span class="lb">设置</span></div>
+</div>
+<div id="hint">点空白处取消</div>
+<script>
+(function () {
+  var H = window.RadialHost;
+  function pick(what) { H.choose(what); }
+  document.getElementById('act').onclick  = function (e) { e.stopPropagation(); pick('actions'); };
+  document.getElementById('chat').onclick = function (e) { e.stopPropagation(); pick('chat'); };
+  document.getElementById('set').onclick  = function (e) { e.stopPropagation(); pick('settings'); };
+
+  document.body.addEventListener('click', function () { H.choose(''); });
+  window.addEventListener('keydown', function (e) { if (e.key === 'Escape') H.choose(''); });
+})();
+</script>
+</body></html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>小鱼</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;
+  font-family:-apple-system,"PingFang SC","HarmonyOS Sans SC","Noto Sans CJK SC",sans-serif;
+  user-select:none;-webkit-user-select:none;touch-action:none}
+
+#stage{position:absolute;inset:0}
+#petBody{position:absolute;bottom:0;left:50%;transform:translateX(-50%)}
+
+#v{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+
+#bubble{
+  /* 窗口会随动作变窄，气泡必须自己收住，否则会横向溢出被裁 */
+  max-width:calc(100vw - 8px);
+  position:absolute;left:50%;bottom:100%;transform:translate(-50%,-6px) scale(.86);
+  padding:8px 12px;border-radius:14px;
+  background:rgba(255,255,255,.97);color:#12233D;
+  font-size:13px;line-height:1.35;font-weight:500;white-space:pre-wrap;
+  box-shadow:0 8px 24px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.6) inset;
+  opacity:0;transition:opacity .18s ease,transform .22s cubic-bezier(.34,1.56,.64,1);
+  pointer-events:none;word-break:break-word;text-align:center;
+  width:max-content;max-width:min(260px,92vw);
+}
+#bubble.on{opacity:1;transform:translate(-50%,0) scale(1)}
+#bubble:after{
+  content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;
+  width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;
+  border-top:7px solid rgba(255,255,255,.97);
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="petBody">
+    <div id="bubble"></div>
+    <video id="v" muted playsinline webkit-playsinline autoplay loop
+           disablepictureinpicture preload="auto"
+           x5-playsinline x5-video-player-type="h5"
+           x5-video-player-fullscreen="false"></video>
+    <canvas id="cv"></canvas>
+  </div>
+</div>
+<script>
+/* 桌面浏览器调试用 mock：真机上 window.AndroidPet 由 PetService 注入，这里不会执行 */
+(function () {
+  if (window.AndroidPet || window.PetHost) return;
+  function xhrSync(url) {
+    try {
+      var x = new XMLHttpRequest();
+      x.open('GET', url, false);
+      x.send(null);
+      return x.status === 200 ? x.responseText : '{}';
+    } catch (e) { return '{}'; }
+  }
+  var w = 320, h = 432, x0 = 60, y0 = 240;
+  window.AndroidPet = {
+    getScreenWidth: function () { return window.innerWidth; },
+    getScreenHeight: function () { return window.innerHeight; },
+    getWidth: function () { return w; },
+    getHeight: function () { return h; },
+    getX: function () { return x0; },
+    getY: function () { return y0; },
+    getDensity: function () { return window.devicePixelRatio || 1; },
+    moveTo: function (x, y) {
+      x0 = x; y0 = y;
+      var el = document.getElementById('petBody');
+      if (el) { el.style.left = x + 'px'; el.style.transform = 'none'; }
+    },
+    rememberPos: function () {},
+    speak: function () {},
+    getSettings: function () { return '1|1|1|1|0|1'; },
+    getAnimConfig: function () { return xhrSync('../anim-config.json'); },
+    openPanel: function () {},
+    openApp: function () {},
+    hidePet: function () {},
+    toast: function (s) { console.log('toast', s); },
+    chat: function () {},
+    clearChat: function () {},
+    whisper: function () {},
+    hasKey: function () { return false; }
+  };
+})();
+</script>
+<script src="pet.js"></script>
+</body>
+</html>

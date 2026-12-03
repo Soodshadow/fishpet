@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+/* 背景必须透明：窗口是 transparent 的，这里再涂黑就整屏看不见桌面了。
+   暗化交给下面的 #bg（35% 黑）。 */
+html,body{margin:0;height:100%;overflow:hidden;background:transparent;cursor:crosshair;user-select:none}
+#bg{position:fixed;inset:0;background:#000;opacity:.35}
+#sel{position:fixed;border:2px solid #7DE3B0;background:rgba(125,227,176,.08);
+  box-shadow:0 0 0 9999px rgba(0,0,0,.45);display:none;pointer-events:none}
+#tip{position:fixed;left:50%;top:24px;transform:translateX(-50%);
+  background:rgba(11,18,32,.92);color:#D6E2F0;font:13px "Microsoft YaHei UI",sans-serif;
+  padding:8px 16px;border-radius:9px;border:1px solid rgba(255,255,255,.14);
+  pointer-events:none;white-space:nowrap}
+#sz{position:fixed;background:rgba(11,18,32,.92);color:#7DE3B0;
+  font:11px monospace;padding:2px 7px;border-radius:5px;display:none;pointer-events:none}
+</style></head>
+<body>
+<div id="bg"></div>
+<div id="sel"></div>
+<div id="sz"></div>
+<div id="tip">拖动框选要问的区域 · Esc 取消</div>
+<script>
+(function () {
+  var sel = document.getElementById('sel');
+  var sz = document.getElementById('sz');
+  var tip = document.getElementById('tip');
+  var down = null, rect = null;
+
+  function show(r) {
+    sel.style.display = 'block';
+    sel.style.left = r.x + 'px';
+    sel.style.top = r.y + 'px';
+    sel.style.width = r.w + 'px';
+    sel.style.height = r.h + 'px';
+    sz.style.display = 'block';
+    sz.style.left = (r.x + 4) + 'px';
+    sz.style.top = Math.max(0, r.y - 20) + 'px';
+    sz.textContent = Math.round(r.w) + ' × ' + Math.round(r.h);
+  }
+
+  function norm(x1, y1, x2, y2) {
+    return {
+      x: Math.min(x1, x2), y: Math.min(y1, y2),
+      w: Math.abs(x2 - x1), h: Math.abs(y2 - y1),
+    };
+  }
+
+  window.addEventListener('mousedown', function (e) {
+    if (e.button !== 0) return;
+    down = { x: e.clientX, y: e.clientY };
+    tip.style.display = 'none';
+    e.preventDefault();
+  });
+
+  window.addEventListener('mousemove', function (e) {
+    if (!down) return;
+    rect = norm(down.x, down.y, e.clientX, e.clientY);
+    show(rect);
+  });
+
+  window.addEventListener('mouseup', function (e) {
+    if (!down) return;
+    down = null;
+    var r = rect || norm(e.clientX, e.clientY, e.clientX + 1, e.clientY + 1);
+    if (r.w < 8 || r.h < 8) {   // 太小当误触
+      window.RegionHost.cancel();
+      return;
+    }
+    // 带上 DPR，主进程换算成物理像素
+    window.RegionHost.done({ x: r.x, y: r.y, width: r.w, height: r.h, dpr: window.devicePixelRatio || 1 });
+  });
+
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') window.RegionHost.cancel();
+  });
+
+  window.addEventListener('contextmenu', function (e) { e.preventDefault(); window.RegionHost.cancel(); });
+})();
+</script>
+</body></html>
