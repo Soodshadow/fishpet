@@ -27,6 +27,7 @@ const DEFAULTS = {
   ttsOn: false,
   ttsRate: 1.0,
   volume: 1.0,          // 语音音量 0~1
+  voiceName: '',        // 音色；留空=自动挑第一个中文语音
   // 对话
   apiKey: '',           // DeepSeek API Key，默认为空 = 不启用对话
   model: 'deepseek-chat',
