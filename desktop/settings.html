@@ -75,6 +75,19 @@ button:active{transform:scale(.985)}
   color:#8FA6C2;font-size:11px;line-height:1.65}
 .ab-note b{color:#C7D6E8}
 .ab-note a{color:#7DE3B0;text-decoration:none}
+
+select.inp{appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#7E93AE 50%),
+                   linear-gradient(135deg,#7E93AE 50%,transparent 50%);
+  background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+  padding-right:32px;cursor:pointer}
+.vrow{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:10px;margin-bottom:12px}
+.vrow label{color:#A9BCD4;white-space:nowrap}
+.vbtns{display:flex;gap:8px;margin-top:4px}
+.vbtn{flex:1;padding:8px;border-radius:9px;font-size:12px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#C7D6E8}
+.vbtn:hover{background:rgba(255,255,255,.13)}
 </style>
 </head>
 <body>
@@ -153,6 +166,20 @@ button:active{transform:scale(.985)}
       <div class="txt"><b>开启语音</b><i>用系统 TTS 念出气泡内容</i></div>
       <div class="sw" id="ttsOn"></div>
     </div>
+    <div class="vrow">
+      <label>音色</label>
+      <select class="inp" id="voiceName">
+        <option value="">（自动：优先中文）</option>
+      </select>
+    </div>
+    <div class="vbtns">
+      <button class="vbtn" id="vRefresh">刷新列表</button>
+      <button class="vbtn" id="vInstall">添加语音包…</button>
+    </div>
+    <div class="hint" style="margin-bottom:12px">
+      系统里没有满意音色时，点「添加语音包」装新的，装完点「刷新列表」。
+    </div>
+
     <div class="row">
       <label>语速</label>
       <input type="range" id="ttsRate" min="0.6" max="1.6" step="0.05">
@@ -220,6 +247,47 @@ button:active{transform:scale(.985)}
   bindRange('alpha', 'alpha', function (v) { return Math.round(v * 100) + '%'; });
   bindRange('actMul', 'actMul', function (v) { return v.toFixed(1) + 'x'; });
   bindRange('talkMul', 'talkMul', function (v) { return v.toFixed(1) + 'x'; });
+  // ---- 音色 ----
+  var voiceSel = $('voiceName');
+
+  function fillVoices(force) {
+    var list = [];
+    try { list = H.voices(!!force) || []; } catch (e) { list = []; }
+    var keep = voiceSel.value || S.voiceName || '';
+    voiceSel.innerHTML = '<option value="">（自动：优先中文）</option>';
+    list.forEach(function (v) {
+      var o = document.createElement('option');
+      o.value = v.name;
+      o.textContent = v.label || v.name;
+      voiceSel.appendChild(o);
+    });
+    // 还原选中项；找不到就回自动
+    if (keep && list.some(function (v) { return v.name === keep; })) {
+      voiceSel.value = keep;
+    } else {
+      voiceSel.value = '';
+    }
+    return list.length;
+  }
+
+  var n = fillVoices(false);
+  if (!n) {
+    var opt = document.createElement('option');
+    opt.value = '';
+    opt.textContent = '（没读到系统语音）';
+    opt.disabled = true;
+    voiceSel.appendChild(opt);
+  }
+
+  $('vRefresh').onclick = function () {
+    var c = fillVoices(true);
+    var btn = $('vRefresh');
+    btn.textContent = '找到 ' + c + ' 个';
+    setTimeout(function () { btn.textContent = '刷新列表'; }, 1600);
+  };
+
+  $('vInstall').onclick = function () { H.openVoiceSettings(); };
+
   bindRange('ttsRate', 'ttsRate', function (v) { return v.toFixed(2) + 'x'; });
   bindRange('volume', 'volume', function (v) { return Math.round(v * 100) + '%'; });
 
@@ -258,6 +326,7 @@ button:active{transform:scale(.985)}
       ttsOn: !!S.ttsOn,
       ttsRate: S.ttsRate,
       volume: S.volume,
+      voiceName: voiceSel.value || '',
       autoStart: !!S.autoStart,
       apiKey: ($('apiKey').value || '').trim(),
       model: ($('model').value || '').trim() || 'deepseek-chat',
