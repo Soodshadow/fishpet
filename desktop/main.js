@@ -11,7 +11,7 @@
 //       → 用自定义协议 app:// 提供 shared/ 下的文件，同源。
 //    2. 必须 backgroundThrottling:false，否则切窗口后动画停。
 // ============================================================
-const { app, BrowserWindow, ipcMain, screen, Tray, Menu, nativeImage, protocol, net } = require('electron');
+const { app, BrowserWindow, ipcMain, screen, Tray, Menu, nativeImage, protocol, net, shell } = require('electron');
 
 // Windows 上「透明窗口 + 硬件加速」会导致 WebGL 内容不上屏（窗口全透明）。
 // 关掉硬件加速走软件合成，透明就正常了。小尺寸桌宠这点开销可以接受。
@@ -284,7 +284,7 @@ function regIpc() {
   ipcMain.handle('pet:speak', async (_e, text) => {
     const cfg = S.load();
     if (!cfg.ttsOn) return false;
-    Tts.speak(text, cfg.ttsRate, cfg.volume);
+    Tts.speak(text, cfg.ttsRate, cfg.volume, cfg.voiceName);
     return true;
   });
 
@@ -455,6 +455,17 @@ function regIpc() {
       // 其它设置（透明度/频率）让页面自己重读
       win.webContents.send('pet:settingsChanged');
     }
+  });
+
+  // ---- 音色 ----
+  ipcMain.on('tts:voices', (e, force) => {
+    try { e.returnValue = Tts.listVoices(!!force); }
+    catch (err) { e.returnValue = []; }
+  });
+
+  ipcMain.on('tts:openVoiceSettings', () => {
+    // 直接跳到 Windows 的「语音」设置页
+    shell.openExternal('ms-settings:speech').catch(() => {});
   });
 
   ipcMain.on('settings:close', () => {
