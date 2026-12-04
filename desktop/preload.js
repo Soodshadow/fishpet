@@ -111,6 +111,7 @@ contextBridge.exposeInMainWorld('PetHost', {
     S.ttsRate,
     S.hoverReact ? 1 : 0,
     S.petWidth || 160,
+    S.voiceName || '',
   ].join('|'),
 
   // 设置变更回调（页面重读 SET 用）
